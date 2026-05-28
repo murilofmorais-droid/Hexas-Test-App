@@ -1,7 +1,7 @@
 import React from "react";
 import { C, SQUADS } from "../constants";
 import { GearSep, Btn, Dot } from "./Helpers";
-import { IcoPlus, IcoShield, IcoGamepad } from "./Icons";
+import { IcoPlus, IcoShield } from "./Icons";
 
 export function SquadsScreen({ goTo }) {
   return (

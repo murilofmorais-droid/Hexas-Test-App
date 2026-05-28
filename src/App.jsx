@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { C, fonts, FRIENDS, SQUADS, SESSIONS } from "./constants";
+import { C, fonts, FRIENDS, SQUADS } from "./constants";
 import { IconBtn } from "./components/Helpers";
 import { IcoHome, IcoSquad, IcoMsg, IcoUser, IcoPlus, IcoSearch, IcoBell, IcoBack } from "./components/Icons";
 
@@ -58,13 +58,13 @@ export default function App() {
       <style>{fonts}</style>
       <div style={{ width: 340, background: C.void, borderRadius: 36, border: `1.5px solid ${C.border}`, overflow: "hidden", height: 680, display: "flex", flexDirection: "column", position: "relative" }}>
         
-        {/* Barra de Status (Bateria/Hora) */}
+        {/* Barra de Status */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 20px 6px", fontSize: 11, color: C.ice, fontWeight: 500 }}>
           <span>21:42</span>
           <div style={{ display: "flex", gap: 5 }}>🔋</div>
         </div>
 
-        {/* Top Bar dinâmica */}
+        {/* Top Bar */}
         <div style={{ padding: "10px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: `1px solid ${C.border}` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             {barCfg.back && <div onClick={goBack} style={{ cursor: "pointer" }}><IcoBack /></div>}
@@ -78,7 +78,7 @@ export default function App() {
           )}
         </div>
 
-        {/* Renderização condicional das Telas Modulares */}
+        {/* Telas */}
         <div style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
           {activeScreen === "home" && <HomeScreen goTo={goTo} />}
           {activeScreen === "squads" && <SquadsScreen goTo={goTo} />}
@@ -90,7 +90,7 @@ export default function App() {
           {activeScreen === "find" && <FindScreen goBack={goBack} />}
         </div>
 
-        {/* Menu de navegação inferior */}
+        {/* Bottom Nav */}
         {!overlay && (
           <div style={{ display: "flex", justifyContent: "space-around", alignItems: "center", padding: "10px 8px 16px", borderTop: `1px solid ${C.border}` }}>
             {NAV_TABS.map(({ id, Icon, label }, i) => {

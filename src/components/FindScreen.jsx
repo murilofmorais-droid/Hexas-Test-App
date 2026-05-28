@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { C, SESSIONS } from "../constants";
-import { Btn } from "./Helpers";
+import { C } from "../constants";
 import { IcoGamepad, IcoSquad } from "./Icons";
 
-export function FindScreen({ goBack }) {
+export function FindScreen() {
   const [step, setStep] = useState(0);
   const games = ["Valorant", "CS2", "Minecraft", "LoL"];
   return (

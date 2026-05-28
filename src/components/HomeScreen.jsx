@@ -1,7 +1,7 @@
 import React from "react";
 import { C, FRIENDS, SESSIONS } from "../constants";
 import { Av, Badge, Dot, SectionLabel, GearSep, Btn } from "./Helpers";
-import { IcoPlay, IcoPlus } from "./Icons";
+import { IcoPlay } from "./Icons";
 
 export function HomeScreen({ goTo }) {
   return (

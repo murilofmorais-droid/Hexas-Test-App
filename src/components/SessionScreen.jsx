@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { C, SESSIONS, FRIENDS, STATUS_LABEL, STATUS_COLOR } from "../constants";
+import { C, SESSIONS, FRIENDS, STATUS_LABEL } from "../constants";
 import { Badge, Dot, GearSep, Av, Btn } from "./Helpers";
 import { IcoMic, IcoHead } from "./Icons";
 
