@@ -119,25 +119,25 @@ const SQUADS = [
 ];
 
 const CHAT_DATA = {
-  1: { name: "Kazu", initials: "KZ", bg: C.purple, game: "Valorant", messages: [
-    { from: "them", text: "ei você tá on?" },
-    { from: "them", text: "vem jogar um ranked comigo" },
-    { from: "me", text: "sim, 5min e tô lá" },
+  1: { name: "X9", initials: "X9", bg: C.purple, game: "Valorant", messages: [
+    { from: "them", text: "ei, c tá on?" },
+    { from: "them", text: "vem jogar um ranked cmg rapidin" },
+    { from: "me", text: "sim ja vou, 5min e tô colando" },
     { from: "them", text: "boa! pega o agente de suporte tá?" },
-    { from: "me", text: "beleza, vou de Sage" },
+    { from: "me", text: "blz, vou de Sage" },
     { from: "them", text: "👌 te mando o invite" },
   ]},
-  3: { name: "Maya", initials: "MR", bg: C.sapphire, game: "em jogo", messages: [
+  3: { name: "José", initials: "Js", bg: C.sapphire, game: "em jogo", messages: [
     { from: "them", text: "gg wp aquela partida foi insana 🔥" },
-    { from: "me", text: "demais! aquele clutch no final 😂" },
+    { from: "me", text: "dms! aquele clutch no final 😂" },
     { from: "them", text: "precisei rezar kkkk" },
   ]},
-  2: { name: "Nexo", initials: "NX", bg: "#2a1a3a", game: "offline", messages: [
+  2: { name: "Cleiton", initials: "Cl", bg: "#2a1a3a", game: "offline", messages: [
     { from: "them", text: "squad completa pra amanhã confirmado" },
     { from: "me", text: "boa! horário certo é 21h né?" },
     { from: "them", text: "isso, combinado" },
   ]},
-  4: { name: "Dope", initials: "DP", bg: "#1a2a1a", game: "online", messages: [
+  4: { name: "BotOnline", initials: "BO", bg: "#1a2a1a", game: "online", messages: [
     { from: "them", text: "tmrw we run it back?" },
     { from: "me", text: "100%, same time?" },
   ]},
