@@ -1,11 +1,7 @@
-import React from "react";
-import { C, FRIENDS, SESSIONS } from "../constants";
-import { Av, Badge, Dot, SectionLabel, GearSep, Btn } from "./Helpers";
-import { IcoPlay } from "./Icons";
-
-export function HomeScreen({ goTo }) {
+function HomeScreen({ goTo }) {
   return (
     <div style={{ flex: 1, overflowY: "auto", padding: "14px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
+      {/* Quick match */}
       <div onClick={() => goTo("find")} style={{ background: `linear-gradient(135deg, ${C.purple} 0%, #26215C 100%)`, border: `1px solid rgba(127,119,221,0.3)`, borderRadius: 14, padding: "14px 16px", display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer" }}>
         <div>
           <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: "1px", color: "rgba(255,255,255,0.5)", textTransform: "uppercase", marginBottom: 4 }}>Ação rápida</div>
@@ -15,17 +11,41 @@ export function HomeScreen({ goTo }) {
         <div style={{ width: 44, height: 44, borderRadius: 10, background: "rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center" }}><IcoPlay /></div>
       </div>
 
+      {/* Friends */}
       <div>
         <SectionLabel>Online agora</SectionLabel>
-        <div style={{ display: "flex", gap: 10, overflowX: "auto", paddingBottom: 2 }}>
+        <div style={{ display: "flex", gap: 12, overflowX: "auto", paddingBottom: 6 }}>
           {FRIENDS.map(f => (
-            <div key={f.id} onClick={() => goTo("chat", f.id)} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 5, minWidth: 52, cursor: "pointer" }}>
+            <div 
+              key={f.id} 
+              onClick={() => goTo("chat", f.id)} 
+              style={{ 
+                display: "flex", 
+                flexDirection: "column", 
+                alignItems: "center", 
+                gap: 5, 
+                width: 60,         // Largura fixa para cada bloco de amigo
+                minWidth: 60,      // Garante estabilidade no scroll horizontal
+                cursor: "pointer" 
+              }}
+            >
               <div style={{ position: "relative" }}>
                 <Av initials={f.initials} bg={f.bg} size={44} radius={12} />
-                <div style={{ position: "absolute", inset: -2, borderRadius: 13, border: `2px solid ${f.status === "gaming" ? C.purpleLight : f.status === "online" ? "#4ade80" : "#facc15"}` }} />
-                <div style={{ position: "absolute", bottom: -2, right: -2, width: 10, height: 10, borderRadius: 3, background: f.status === "gaming" ? C.purpleLight : f.status === "online" ? "#4ade80" : "#facc15", border: `2px solid ${C.void}` }} />
+                <div style={{ position: "absolute", inset: -2, borderRadius: 13, border: `2px solid ${STATUS_COLOR[f.status]}` }} />
+                <div style={{ position: "absolute", bottom: -2, right: -2, width: 10, height: 10, borderRadius: 3, background: STATUS_COLOR[f.status], border: `2px solid ${C.void}` }} />
               </div>
-              <div style={{ fontSize: 10, color: C.ice, opacity: 0.7, textAlign: "center" }}>{f.name}</div>
+              <div style={{ 
+                fontSize: 10, 
+                color: C.ice, 
+                opacity: 0.7, 
+                textAlign: "center",
+                width: "100%",            // Ocupa toda a largura de 60px permitida
+                whiteSpace: "nowrap",     // Impede o texto de quebrar linha
+                overflow: "hidden",        // Esconde o que passar do limite
+                textOverflow: "ellipsis"  // Adiciona o efeito de "..." no final
+              }}>
+                {f.name}
+              </div>
             </div>
           ))}
         </div>
@@ -53,6 +73,7 @@ export function HomeScreen({ goTo }) {
           </div>
         </div>
       ))}
+      <div style={{ height: 8 }} />
     </div>
   );
 }
