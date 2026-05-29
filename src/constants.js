@@ -19,11 +19,11 @@ export const fonts = `@import url('https://fonts.googleapis.com/css2?family=Rajd
 export const USERS = {
   me: { name: "AmassadorDeCAPACETES", initials: "EU" },
   kazu: { name: "X9", initials: "X9" },
-  maya: { name: "BalançadorDeHashi", initials: "BH" },
-  nexo: { name: "Cleiton", initials: "Cl" },
+  maya: { name: "Cleiton", initials: "Cl" },
+  nexo: { name: "BalançadorDeHashi", initials: "BH" },
   trex: { name: "SonicATM", initials: "SA" },
   vera: { name: "AniquilaçãoSocial6741", initials: "AS" },
-  dope: { name: "DonkeyPocket0", initials: "DP" },
+  dope: { name: "SonicATM", initials: "SA" },
 };
 
 export const FRIENDS = [
