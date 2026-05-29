@@ -1,20 +1,16 @@
 import { useState } from "react";
-
-const C = {
-  void: "#0a0a0c",
-  purple: "#3C3489",
-  purpleMid: "#534AB7",
-  purpleLight: "#7F77DD",
-  sapphire: "#185FA5",
-  sapphireLight: "#378ADD",
-  white: "#FFFFFF",
-  ice: "#CCCCCC",
-  surface: "#13131a",
-  surface2: "#1a1a25",
-  border: "#2a2a38",
-};
-
-const fonts = `@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@300;400;500&display=swap');`;
+// Importando todas as constantes centralizadas do seu arquivo constants.js
+import { 
+  C, 
+  fonts, 
+  FRIENDS, 
+  SESSIONS, 
+  MESSAGES, 
+  SQUADS, 
+  CHAT_DATA,
+  STATUS_COLOR,
+  STATUS_LABEL 
+} from "./constants";
 
 // ─── tiny helpers ────────────────────────────────────────────────────────────
 const Av = ({ initials, bg = C.purple, size = 38, radius = 9, style = {} }) => (
@@ -86,63 +82,6 @@ const IcoStar = ({ filled }) => <svg width="14" height="14" fill={filled ? "#fac
 const IcoShield = () => <svg width="14" height="14" fill="none" stroke={C.purpleLight} strokeWidth="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>;
 const IcoGamepad = () => <svg width="16" height="16" fill="none" stroke={C.ice} strokeWidth="2" viewBox="0 0 24 24"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1" fill={C.ice}/><circle cx="17" cy="11" r="1" fill={C.ice}/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>;
 
-// ─── DATA ─────────────────────────────────────────────────────────────────────
-const FRIENDS = [
-  { id: 1, initials: "KZ", name: "Kazu", bg: C.purple, status: "gaming" },
-  { id: 2, initials: "MR", name: "Maya", bg: C.sapphire, status: "online" },
-  { id: 3, initials: "NX", name: "Nexo", bg: "#2a1a3a", status: "gaming" },
-  { id: 4, initials: "TR", name: "Trex", bg: "#0d3358", status: "idle" },
-  { id: 5, initials: "VR", name: "Vera", bg: "#1a1a35", status: "online" },
-  { id: 6, initials: "DP", name: "Dope", bg: "#1a2a1a", status: "online" },
-];
-
-const STATUS_COLOR = { gaming: C.purpleLight, online: "#4ade80", idle: "#facc15" };
-const STATUS_LABEL = { gaming: "Em jogo", online: "Online", idle: "Ausente" };
-
-const SESSIONS = [
-  { id: 1, badge: "AO VIVO", badgeColor: C.purple, badgeText: C.purpleLight, dotColor: "#4ade80", title: "Ranked · Noite dos Brutos", meta: "Valorant  ·  Ascent  ·  Rodada 11", players: ["KZ", "MR", "NX"], extra: 2, btnLabel: "Assistir", btnBg: C.purple, accentGrad: `${C.purpleLight}, ${C.sapphire}`, cardBg: "#1c1a35" },
-  { id: 2, badge: "ABERTO", badgeColor: C.sapphire, badgeText: C.sapphireLight, dotColor: "#60a5fa", title: "Casual · Quinta da Zueira", meta: "Minecraft  ·  Survival  ·  4 vagas", players: ["TR", "VR"], extra: 0, btnLabel: "Entrar", btnBg: C.sapphire, accentGrad: `${C.sapphireLight}, ${C.purple}`, cardBg: "#0d1e35" },
-  { id: 3, badge: "AO VIVO", badgeColor: C.purple, badgeText: C.purpleLight, dotColor: "#4ade80", title: "Draft · Liga Amadora", meta: "LoL  ·  Summoner's Rift  ·  Ban phase", players: ["DP", "KZ", "VR"], extra: 2, btnLabel: "Assistir", btnBg: C.purple, accentGrad: `${C.purpleLight}, ${C.purpleLight}`, cardBg: "#1c1a35" },
-];
-
-const MESSAGES = [
-  { id: 1, initials: "KZ", bg: C.purple, name: "Kazu", time: "agora", text: "ei você tá on? vem jogar um ranked", unread: 3 },
-  { id: 2, initials: "NX", bg: "#2a1a3a", name: "Nexo", time: "14min", text: "squad completa pra amanhã confirmado", unread: 0 },
-  { id: 3, initials: "MR", bg: C.sapphire, name: "Maya", time: "1h", text: "gg wp aquela partida foi insana 🔥", unread: 1 },
-  { id: 4, initials: "DP", bg: "#1a2a1a", name: "Dope", time: "3h", text: "tmrw we run it back?", unread: 0 },
-];
-
-const SQUADS = [
-  { id: 1, name: "Noite dos Brutos", tag: "NDB", bg: C.purple, members: 12, active: 5, game: "Valorant", rank: "Platinum", owned: true },
-  { id: 2, name: "Quinta da Zueira", tag: "QDZ", bg: C.sapphire, members: 8, active: 3, game: "Minecraft", rank: "—", owned: false },
-  { id: 3, name: "Liga Amadora", tag: "LGA", bg: "#1a2a1a", members: 20, active: 7, game: "LoL", rank: "Gold", owned: false },
-];
-
-const CHAT_DATA = {
-  1: { name: "X9", initials: "X9", bg: C.purple, game: "Valorant", messages: [
-    { from: "them", text: "ei, c tá on?" },
-    { from: "them", text: "vem jogar um ranked cmg rapidin" },
-    { from: "me", text: "sim ja vou, 5min e tô colando" },
-    { from: "them", text: "boa! pega o agente de suporte tá?" },
-    { from: "me", text: "blz, vou de Sage" },
-    { from: "them", text: "👌 te mando o invite" },
-  ]},
-  3: { name: "José", initials: "Js", bg: C.sapphire, game: "em jogo", messages: [
-    { from: "them", text: "gg wp aquela partida foi insana 🔥" },
-    { from: "me", text: "dms! aquele clutch no final 😂" },
-    { from: "them", text: "precisei rezar kkkk" },
-  ]},
-  2: { name: "Cleiton", initials: "Cl", bg: "#2a1a3a", game: "offline", messages: [
-    { from: "them", text: "squad completa pra amanhã confirmado" },
-    { from: "me", text: "boa! horário certo é 21h né?" },
-    { from: "them", text: "isso, combinado" },
-  ]},
-  4: { name: "BotOnline", initials: "BO", bg: "#1a2a1a", game: "online", messages: [
-    { from: "them", text: "tmrw we run it back?" },
-    { from: "me", text: "100%, same time?" },
-  ]},
-};
-
 // ─── SCREENS ─────────────────────────────────────────────────────────────────
 
 function HomeScreen({ goTo }) {
@@ -171,8 +110,8 @@ function HomeScreen({ goTo }) {
                 flexDirection: "column", 
                 alignItems: "center", 
                 gap: 5, 
-                width: 54,        // Largura máxima fixa definida para o container
-                minWidth: 54,     // Evita o encolhimento no scroll lateral
+                width: 56,        // Impede que as caixas fiquem coladas mudando de tamanho
+                minWidth: 56,     // Fixa o tamanho para o carrossel de rolagem horizontal
                 cursor: "pointer" 
               }}
             >
@@ -186,10 +125,10 @@ function HomeScreen({ goTo }) {
                 color: C.ice, 
                 opacity: 0.7, 
                 textAlign: "center",
-                width: "100%",            // Ocupa a largura total do container
-                whiteSpace: "nowrap",     // Não deixa o texto quebrar linha
-                overflow: "hidden",       // Esconde o excesso
-                textOverflow: "ellipsis"  // Coloca as reticências (...) caso passe do limite
+                width: "100%",            // Força o texto a obedecer os 56px de largura
+                whiteSpace: "nowrap",     // Bloqueia a quebra de linha
+                overflow: "hidden",       // Oculta o texto que estourar
+                textOverflow: "ellipsis"  // Adiciona as bolinhas automáticas "..."
               }}>
                 {f.name}
               </div>
@@ -351,8 +290,8 @@ function ProfileScreen() {
 
 function ChatScreen({ userId, goBack }) {
   const [input, setInput] = useState("");
-  const [msgs, setMsgs] = useState(CHAT_DATA[userId]?.messages || []);
   const data = CHAT_DATA[userId];
+  const [msgs, setMsgs] = useState(data?.messages || []);
   if (!data) return null;
   const friend = FRIENDS.find(f => f.id === userId);
   const statusColor = STATUS_COLOR[friend?.status] || C.ice;
